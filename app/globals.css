@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-800 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+}
+
+@layer components {
+  /* ─── Typography ─── */
+  .heading-1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-surface-900;
+  }
+  .heading-2 {
+    @apply text-3xl md:text-4xl font-bold tracking-tight text-surface-900;
+  }
+  .heading-3 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight text-surface-900;
+  }
+  .heading-4 {
+    @apply text-lg font-semibold text-surface-900;
+  }
+  .body-lg {
+    @apply text-lg leading-relaxed text-surface-600;
+  }
+  .body {
+    @apply text-base leading-relaxed text-surface-600;
+  }
+  .body-sm {
+    @apply text-sm leading-relaxed text-surface-500;
+  }
+  .caption {
+    @apply text-xs text-surface-400 uppercase tracking-wider font-medium;
+  }
+
+  /* ─── Links ─── */
+  .link {
+    @apply text-brand-600 hover:text-brand-700 transition-colors underline-offset-2 hover:underline;
+  }
+
+  /* ─── Cards ─── */
+  .card {
+    @apply bg-white rounded-2xl border border-surface-200 shadow-card
+           hover:shadow-card-hover transition-all duration-200;
+  }
+  .card-interactive {
+    @apply card cursor-pointer hover:border-surface-300 active:scale-[0.995];
+  }
+
+  /* ─── Badges ─── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-sm {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-medium;
+  }
+
+  /* ─── Buttons ─── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           font-medium text-sm transition-all duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-surface-900 text-white hover:bg-surface-800 shadow-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-surface-700 border border-surface-200
+           hover:bg-surface-50 hover:border-surface-300;
+  }
+  .btn-ghost {
+    @apply btn text-surface-600 hover:bg-surface-100 hover:text-surface-900;
+  }
+  .btn-accent {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm;
+  }
+
+  /* ─── Inputs ─── */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-surface-200 bg-white
+           text-sm text-surface-800 placeholder:text-surface-400
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent
+           transition-all duration-200;
+  }
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  /* ─── Dividers ─── */
+  .divider {
+    @apply border-t border-surface-200;
+  }
+
+  /* ─── Container ─── */
+  .container-site {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ─── Page Headers ─── */
+  .page-header {
+    @apply py-12 md:py-16 border-b border-surface-200 bg-white;
+  }
+
+  /* ─── Sections ─── */
+  .section {
+    @apply py-12 md:py-20;
+  }
+
+  /* ─── Score bars ─── */
+  .score-bar {
+    @apply h-1.5 rounded-full bg-surface-200 overflow-hidden;
+  }
+  .score-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  /* ─── Tag / Chip ─── */
+  .chip {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium
+           bg-surface-100 text-surface-600 hover:bg-surface-200 transition-colors;
+  }
+  .chip-active {
+    @apply chip bg-surface-900 text-white hover:bg-surface-800;
+  }
+
+  /* ─── Content Labels (ref: KOL playbook) ─── */
+  .lbl {
+    @apply block text-xs font-semibold text-surface-500 uppercase tracking-wider;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
