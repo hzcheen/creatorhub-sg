@@ -25,6 +25,7 @@ import { caseStudies } from "@/data/cases";
 import { templates } from "@/data/templates";
 import { handbookArticles } from "@/data/handbook";
 import Badge from "@/components/ui/Badge";
+import { useLanguage } from "@/lib/LanguageContext";
 import { contentGoalLabel, contentGoalColor } from "@/lib/utils";
 
 const trendingProducts = products.slice(0, 3);
@@ -70,6 +71,7 @@ function SGBadge({ score }: { score: number }) {
 }
 
 export default function HomePage() {
+  const { t, tb } = useLanguage();
   return (
     <div className="min-h-screen">
       {/* ──────────────────────────────────── */}
@@ -87,37 +89,42 @@ export default function HomePage() {
               <div className="flex items-center gap-2 mb-6 animate-fade-in">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200/60">
                   <Sparkles className="w-3 h-3" />
-                  CreatorHub SG
+                  Anker CreatorHub SG
                 </span>
                 <span className="text-xs text-surface-400">
-                  TikTok Content Intelligence
+                  {t("Soundcore · Anker · eufy", "Soundcore · Anker · eufy")}
                 </span>
               </div>
 
               {/* Main heading */}
               <h1 className="heading-1 mb-6 text-balance animate-slide-up">
-                Content Intelligence for{" "}
-                <span className="text-brand-600">Singapore TikTok Creators</span>
+                {t(
+                  "TikTok Content Hub for Singapore",
+                  "新加坡 TikTok 创作者"
+                )}{" "}
+                <span className="text-brand-600">
+                  {t("Anker KOLs", "Anker KOL 内容中心")}
+                </span>
               </h1>
 
               {/* Subtext */}
               <p className="body-lg max-w-2xl mb-8 text-balance animate-slide-up">
-                Discover trending products, get AI-powered script ideas, and access
-                ready-made content templates built specifically for Singapore
-                creators. Everything you need to create content that connects,
-                converts, and grows your audience.
+                {t(
+                  "Discover trending Anker products — Soundcore, Anker, eufy. Get bilingual shooting guides, script templates, and content strategies built specifically for Singapore TikTok KOLs. Everything you need to create content that connects, converts, and grows your audience.",
+                  "发现热门 Anker 产品——Soundcore、Anker、eufy。获取双语拍摄指南、脚本模板和为新加坡 TikTok KOL 量身定制的内容策略。创作有共鸣、能转化、涨粉的内容，所需的一切都在这里。"
+                )}
               </p>
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 animate-slide-up">
                 <Link href="/products" className="btn-primary text-base px-6 py-3">
                   <Lightbulb className="w-4 h-4" />
-                  Explore Products
+                  {t("Explore Products", "浏览产品")}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/templates" className="btn-secondary text-base px-6 py-3">
                   <LayoutTemplate className="w-4 h-4" />
-                  Get Templates
+                  {t("Get Templates", "获取模板")}
                 </Link>
               </div>
 
@@ -135,19 +142,24 @@ export default function HomePage() {
                     ))}
                   </div>
                   <span className="body-sm">
-                    <strong className="text-surface-900">500+</strong> Singapore creators
+                    <strong className="text-surface-900">Soundcore · Anker · eufy</strong>{" "}
+                    {t("product lineup", "产品线全覆盖")}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
                   <span className="body-sm">
-                    <strong className="text-surface-900">50+</strong> trending products
+                    <strong className="text-surface-900">5</strong>{" "}
+                    {t("hero products with full shooting guides", "核心产品，完整拍摄指南")}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4 text-brand-500" />
                   <span className="body-sm">
-                    <strong className="text-surface-900">Updated weekly</strong> with SG trends
+                    <strong className="text-surface-900">
+                      {t("Updated weekly", "每周更新")}
+                    </strong>{" "}
+                    {t("with SG market insights", "新加坡市场洞察")}
                   </span>
                 </div>
               </div>
