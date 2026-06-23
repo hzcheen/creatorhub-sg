@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useCallback } from "react";
+import { useState } from "react";
+import { useLanguage } from "@/lib/LanguageContext";
 import {
   Menu,
   X,
@@ -26,6 +27,7 @@ const navItems = [
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, toggleLang } = useLanguage();
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -72,20 +74,34 @@ export default function Header() {
 
           {/* Right side: Lang toggle + mobile menu */}
           <div className="flex items-center gap-2">
-            <LanguageToggle />
+            {/* Language Toggle */}
+            <button
+              onClick={toggleLang}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-surface-200 hover:bg-surface-50 hover:border-surface-300 transition-colors text-surface-600"
+              title={lang === "en" ? "Switch to 中文" : "Switch to English"}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span className={lang === "zh" ? "text-brand-600 font-bold" : ""}>
+                {lang === "en" ? "EN" : "中"}
+              </span>
+              <span className="text-surface-300">|</span>
+              <span className={lang === "en" ? "text-brand-600 font-bold" : ""}>
+                {lang === "zh" ? "中文" : "ZH"}
+              </span>
+            </button>
 
             {/* Mobile menu button */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden btn-ghost p-2"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="md:hidden btn-ghost p-2"
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
           </div>
         </div>
       </div>
@@ -113,24 +129,5 @@ export default function Header() {
         </div>
       )}
     </header>
-  );
-}
-
-function LanguageToggle() {
-  const [lang, setLang] = useState<"en" | "zh">("en");
-
-  const cycleLang = () => {
-    setLang((prev) => (prev === "en" ? "zh" : "en"));
-  };
-
-  return (
-    <button
-      onClick={cycleLang}
-      className="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium border border-surface-200 hover:bg-surface-50 transition-colors text-surface-500"
-      title={lang === "en" ? "Switch to 中文" : "Switch to English"}
-    >
-      <Globe className="w-3 h-3" />
-      <span className="w-5 text-center">{lang === "en" ? "EN" : "中"}</span>
-    </button>
   );
 }
