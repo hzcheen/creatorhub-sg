@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/lib/LanguageContext";
 import {
   Sparkles,
   TrendingUp,
@@ -132,6 +133,7 @@ function FilterSelect({
 // ─── Page ───
 export default function ProductsPage() {
   const router = useRouter();
+  const { tb, t } = useLanguage();
 
   // ── Filter State ──
   const [search, setSearch] = useState("");
@@ -286,13 +288,18 @@ export default function ProductsPage() {
               <div className="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-amber-600" />
               </div>
-              <span className="caption text-amber-600">Product Intelligence</span>
+              <span className="caption text-amber-600">
+                {t("Product Intelligence", "产品情报库")}
+              </span>
             </div>
-            <h1 className="heading-1">Product Inspiration Library</h1>
+            <h1 className="heading-1">
+              {t("Product Inspiration Library", "产品灵感库")}
+            </h1>
             <p className="body-lg mt-4 max-w-2xl">
-              Discover TikTok-worthy products curated for Singapore creators.
-              Each product is scored on content potential, SG relevance, and
-              beginner-friendliness to help you find your next viral hit.
+              {t(
+                "Discover TikTok-worthy Anker products curated for Singapore creators. Each product is scored on content potential, SG relevance, and beginner-friendliness to help you find your next viral hit.",
+                "探索为新加坡创作者精选的 Anker TikTok 产品。每款产品都按照内容潜力、新加坡相关度和上手难度评分，助你找到下一条爆款。"
+              )}
             </p>
           </div>
         </div>
@@ -485,6 +492,7 @@ function ProductCard({
   product: Product;
   onClick: () => void;
 }) {
+  const { tb } = useLanguage();
   const trendColor = trendStatusColor(product.trendStatus);
 
   return (
@@ -509,7 +517,7 @@ function ProductCard({
 
         {/* Product name */}
         <h3 className="heading-4 group-hover:text-brand-600 transition-colors line-clamp-2">
-          <span>{product.name}</span>
+          <span>{tb(product.name)}</span>
           <span className="inline-block ml-2 opacity-0 group-hover:opacity-100 transition-opacity text-brand-500 text-sm">
             &rarr;
           </span>
